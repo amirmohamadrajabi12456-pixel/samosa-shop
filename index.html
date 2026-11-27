@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>سمبوسه‌خونه</title>
+<meta name="description" content="سفارش آنلاین سمبوسه تازه و داغ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<script src="config.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="./">سمبوسه‌خونه</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <span class="eyebrow">تازه سرخ‌شده، هر روز</span>
+        <h1>یه گاز از<br><em>خوشمزگی</em></h1>
+        <p>سمبوسه‌ی طلایی و ترد با سس دلخواه شما. تعداد را انتخاب کنید و آدرس را بنویسید تا سفارش به دست ما برسد.</p>
+        <div class="prices">
+          <span class="price-chip">سمبوسه <b class="num" id="p-samosa"></b></span>
+          <span class="price-chip">سس <b class="num" id="p-sauce"></b></span>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 260 240" role="img">
+          <ellipse cx="130" cy="214" rx="96" ry="12" fill="var(--ink)" opacity=".12"/>
+          <path class="steam" d="M96 52c-10-12 10-18 0-32" fill="none" stroke="var(--ink-2)" stroke-width="4" stroke-linecap="round"/>
+          <path class="steam b" d="M132 44c-10-12 10-18 0-32" fill="none" stroke="var(--ink-2)" stroke-width="4" stroke-linecap="round"/>
+          <path class="steam" d="M166 52c-10-12 10-18 0-32" fill="none" stroke="var(--ink-2)" stroke-width="4" stroke-linecap="round"/>
+          <path d="M130 62 L230 200 L30 200 Z" fill="var(--crust)" stroke="var(--crust-deep)" stroke-width="10" stroke-linejoin="round"/>
+          <path d="M130 90 L204 188 L56 188 Z" fill="none" stroke="var(--crust-deep)" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M130 62 L168 116" stroke="var(--filling)" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+          <circle cx="112" cy="152" r="4" fill="var(--crust-deep)" opacity=".55"/>
+          <circle cx="146" cy="168" r="3.5" fill="var(--crust-deep)" opacity=".55"/>
+          <circle cx="132" cy="134" r="3" fill="var(--crust-deep)" opacity=".55"/>
+        </svg>
+      </div>
+    </section>
+
+    <section id="order" aria-labelledby="order-h">
+      <div class="section-head">
+        <span class="eyebrow">منوی امروز</span>
+        <h2 id="order-h">سفارش خودت را بساز</h2>
+        <span class="muted">مبلغ نهایی همان لحظه محاسبه می‌شود.</span>
+      </div>
+      <form class="order-grid" id="orderForm" novalidate>
+        <div class="panel">
+          <div class="item">
+            <div>
+              <h4>سمبوسه مخصوص</h4>
+              <div class="sub">طلایی، ترد و تازه</div>
+              <div class="cost num" id="c-samosa"></div>
+            </div>
+            <div class="qty">
+              <button type="button" data-step="samosaQty:-1" aria-label="یکی کمتر">−</button>
+              <input id="samosaQty" type="number" min="1" max="200" value="1" inputmode="numeric" aria-label="تعداد سمبوسه">
+              <button type="button" data-step="samosaQty:1" aria-label="یکی بیشتر">+</button>
+            </div>
+          </div>
+          <div class="item">
+            <div>
+              <h4>سس دلخواه</h4>
+              <div class="sub">طعم مورد علاقه‌ات را انتخاب کن</div>
+              <div class="cost num" id="c-sauce"></div>
+              <select id="sauceType" aria-label="نوع سس"></select>
+            </div>
+            <div class="qty">
+              <button type="button" data-step="sauceQty:-1" aria-label="یکی کمتر">−</button>
+              <input id="sauceQty" type="number" min="0" max="200" value="0" inputmode="numeric" aria-label="تعداد سس">
+              <button type="button" data-step="sauceQty:1" aria-label="یکی بیشتر">+</button>
+            </div>
+          </div>
+          <div class="total"><span id="sumLine" class="muted"></span><b class="num" id="totalVal"></b></div>
+        </div>
+
+        <div class="panel">
+          <h3>اطلاعات تحویل</h3>
+          <div class="muted" style="font-size:.9rem">برای سفارش دادن ساخت حساب لازم نیست.</div>
+          <label class="f" for="custName">نام و نام خانوادگی
+            <input class="t" id="custName" autocomplete="name" placeholder="مثلاً علی رضایی" maxlength="120">
+          </label>
+          <label class="f" for="custPhone">شماره موبایل
+            <input class="t" id="custPhone" dir="ltr" inputmode="numeric" autocomplete="tel" placeholder="09123456789" maxlength="11">
+          </label>
+          <label class="f" for="custAddr">آدرس کامل تحویل
+            <textarea class="t" id="custAddr" placeholder="شهر، خیابان، پلاک و واحد" maxlength="1000"></textarea>
+          </label>
+          <div class="submit-row">
+            <button class="btn" id="submitBtn" type="submit">ثبت سفارش</button>
+          </div>
+          <div id="formMsg" role="status" aria-live="polite"></div>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer id="foot">سمبوسه‌خونه · هر سمبوسه ۶۰ هزار تومان، هر سس ۱۰ هزار تومان</footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+var SHOP=window.SHOP||{};
+var PRICE={samosa:60000,sauce:10000};
+var SAUCES=["کچاپ","فرانسوی","مایونز","تند","سیر"];
+var $=function(id){return document.getElementById(id)};
+var fa=new Intl.NumberFormat("fa-IR");
+var money=function(n){return fa.format(n)+" تومان"};
+var esc=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
+var toEn=function(s){return String(s).replace(/[۰-۹]/g,function(d){return d.charCodeAt(0)-1776}).replace(/[٠-٩]/g,function(d){return d.charCodeAt(0)-1632})};
+var cost=function(o){return o.samosa*PRICE.samosa+o.sauceQty*PRICE.sauce};
+function lsGet(k){try{return localStorage.getItem(k)||""}catch(e){return ""}}
+function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+
+$("p-samosa").textContent=money(PRICE.samosa);
+$("p-sauce").textContent=money(PRICE.sauce);
+$("c-samosa").textContent=money(PRICE.samosa)+" · هر عدد";
+$("c-sauce").textContent=money(PRICE.sauce)+" · هر عدد";
+$("sauceType").innerHTML=SAUCES.map(function(s){return "<option>"+esc(s)+"</option>"}).join("");
+$("custName").value=lsGet("samosa.name");
+$("custPhone").value=lsGet("samosa.phone");
+$("custAddr").value=lsGet("samosa.addr");
+if(SHOP.phone)$("foot").innerHTML+=' · تلفن: <span class="phone">'+esc(SHOP.phone)+'</span>';
+
+function qtyVal(id,min,max){var n=parseInt(toEn($(id).value),10);if(isNaN(n))n=min;return Math.max(min,Math.min(max,n))}
+function current(){return {samosa:qtyVal("samosaQty",1,200),sauce:$("sauceType").value,sauceQty:qtyVal("sauceQty",0,200)}}
+function updateTotal(){
+  var c=current();
+  $("totalVal").textContent=money(cost(c));
+  $("sumLine").textContent=fa.format(c.samosa)+" سمبوسه"+(c.sauceQty?" · "+fa.format(c.sauceQty)+" سس "+c.sauce:"");
+}
+document.addEventListener("click",function(e){
+  var b=e.target.closest&&e.target.closest("[data-step]");
+  if(!b)return;
+  var p=b.getAttribute("data-step").split(":"),id=p[0],d=parseInt(p[1],10),min=id==="samosaQty"?1:0;
+  $(id).value=Math.max(min,Math.min(200,qtyVal(id,min,200)+d));updateTotal();
+});
+["samosaQty","sauceQty"].forEach(function(id){
+  $(id).addEventListener("input",updateTotal);
+  $(id).addEventListener("blur",function(){$(id).value=qtyVal(id,id==="samosaQty"?1:0,200);updateTotal()});
+});
+$("sauceType").addEventListener("change",updateTotal);
+$("custPhone").addEventListener("input",function(){this.value=toEn(this.value).replace(/\D/g,"").slice(0,11)});
+updateTotal();
+
+function newCode(){
+  var a="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",s="S-",i;
+  var r=new Uint8Array(5);
+  if(window.crypto&&crypto.getRandomValues)crypto.getRandomValues(r);else for(i=0;i<5;i++)r[i]=Math.floor(Math.random()*256);
+  for(i=0;i<5;i++)s+=a[r[i]%a.length];
+  return s;
+}
+/* قالبی که صفحه‌ی مالک می‌تواند بخواند — برچسب‌ها را تغییر ندهید */
+function orderText(o){
+  var L=["سفارش جدید - "+(SHOP.name||"سمبوسه‌خونه"),"کد: "+o.code,"نام: "+o.name,"موبایل: "+o.phone,
+    "آدرس: "+o.address.replace(/\s+/g," "),"سمبوسه: "+o.samosa];
+  if(o.sauceQty)L.push("سس "+o.sauce+": "+o.sauceQty);
+  L.push("مبلغ کل: "+cost(o).toLocaleString("en-US")+" تومان");
+  return L.join("\n");
+}
+function copyText(text,btn){
+  var done=function(ok){if(btn){var t=btn.getAttribute("data-t")||btn.textContent;btn.setAttribute("data-t",t);btn.textContent=ok?"کپی شد ✓":"متن را انتخاب و کپی کنید";setTimeout(function(){btn.textContent=t},2000)}};
+  try{navigator.clipboard.writeText(text).then(function(){done(true)},function(){done(false)})}catch(e){done(false)}
+}
+function showMsg(kind,html){$("formMsg").innerHTML='<div class="msg '+kind+'">'+html+'</div>'}
+
+$("orderForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var c=current();
+  var o={code:newCode(),name:$("custName").value.trim(),phone:toEn($("custPhone").value).trim(),address:$("custAddr").value.trim(),samosa:c.samosa,sauce:c.sauce,sauceQty:c.sauceQty};
+  if(o.name.length<2){showMsg("err","نام و نام خانوادگی را وارد کنید.");$("custName").focus();return}
+  if(!/^09\d{9}$/.test(o.phone)){showMsg("err","شماره موبایل باید ۱۱ رقم باشد و با ۰۹ شروع شود.");$("custPhone").focus();return}
+  if(o.address.length<5){showMsg("err","آدرس تحویل را کامل بنویسید.");$("custAddr").focus();return}
+  lsSet("samosa.name",o.name);lsSet("samosa.phone",o.phone);lsSet("samosa.addr",o.address);
+  var text=orderText(o),enc=encodeURIComponent(text),btns="";
+  if(SHOP.whatsapp)btns+='<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/'+esc(String(SHOP.whatsapp).replace(/\D/g,""))+'?text='+enc+'">ارسال در واتساپ</a>';
+  if(SHOP.telegram)btns+='<a class="btn tg" target="_blank" rel="noopener" data-copy-first href="https://t.me/'+esc(String(SHOP.telegram).replace(/^@/,""))+'?text='+enc+'">ارسال در تلگرام</a>';
+  if(SHOP.eitaa)btns+='<a class="btn ei" target="_blank" rel="noopener" data-copy-first href="https://eitaa.com/'+esc(String(SHOP.eitaa).replace(/^@/,""))+'">ارسال در ایتا</a>';
+  var lead=btns
+    ?'سفارش آماده است، <b>برای نهایی شدن یکی از دکمه‌های زیر را بزنید</b> تا پیام برای فروشنده فرستاده شود.'
+    :'سفارش آماده است. <b>متن را کپی کنید و برای فروشنده بفرستید.</b>';
+  $("formMsg").innerHTML='<div class="msg ok">'+lead+' کد سفارش: <b class="num">'+esc(o.code)+'</b>'+
+    '<pre class="copybox">'+esc(text)+'</pre>'+
+    '<div class="row-actions">'+btns+'<button type="button" class="btn ghost small" id="copyBtn">کپی متن سفارش</button></div></div>';
+  $("copyBtn").addEventListener("click",function(){copyText(text,this)});
+  Array.prototype.forEach.call($("formMsg").querySelectorAll("[data-copy-first]"),function(a){
+    a.addEventListener("click",function(){try{navigator.clipboard.writeText(text)}catch(e){}});
+  });
+  $("formMsg").scrollIntoView({behavior:"smooth",block:"nearest"});
+});
+})();
+</script>
+</body>
+</html>
